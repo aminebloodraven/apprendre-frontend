@@ -1,0 +1,119 @@
+/* Exercice 1 — Construire une galerie */
+
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Les 9 éléments : couleur de fond, texte centré, hauteur minimale 100px */
+.photo {
+  background-color: #2E75B6;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  min-height: 100px;
+  padding-top: 35px;
+  border-radius: 8px;
+}
+
+/* ---------- Étape 1 : 3 colonnes égales, 10px d'espace ---------- */
+/*
+.galerie {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+*/
+
+/* ---------- Étape 2a : la même grille avec repeat() ---------- */
+/*
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+*/
+
+/* ---------- Étape 2b : colonnes de proportions 1, 2 et 1 ---------- */
+/*
+.galerie {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 10px;
+}
+*/
+
+/* ---------- Étape 3 : retour à 3 colonnes égales, l'élément 1 occupe 2 colonnes et 2 rangées ---------- */
+/*
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.p1 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+*/
+
+/* ---------- Étape 4 : l'élément 9 occupe toute la largeur (1 / -1 = de la première à la dernière ligne) ---------- */
+/*
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.p1 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.p9 {
+  grid-column: 1 / -1;
+}
+*/
+
+/* ---------- Étape 5 : toutes les rangées font 120px, y compris celles créées automatiquement ---------- */
+/*
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 120px;
+  gap: 10px;
+}
+.p1 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.p9 {
+  grid-column: 1 / -1;
+}
+*/
+
+/* ---------- Étape 6 (version active) : grille qui s'adapte seule ---------- */
+/* auto-fit crée autant de colonnes que la largeur le permet,
+   minmax(180px, 1fr) : chaque colonne fait au moins 180px et se partage l'espace restant */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-auto-rows: 120px;
+  gap: 10px;
+}
+.p1 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.p9 {
+  grid-column: 1 / -1;
+}
+
+/* Sur un écran très étroit, une seule colonne existe : l'élément 1 ne doit pas en demander 2 */
+@media (max-width: 420px) {
+  .p1 {
+    grid-column: auto;
+  }
+}

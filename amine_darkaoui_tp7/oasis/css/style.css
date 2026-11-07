@@ -1,0 +1,76 @@
+/* css/style.css — Exercice 3 : page Oasis corrigée */
+/* (ERREUR 1, la balise viewport manquante, est corrigée dans index.html) */
+
+/* Mise en forme de base (ajoutée pour la lisibilité, ne fait pas partie des corrections) */
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #FFF8EE;
+}
+.page header,
+.page footer {
+  background-color: #C0702E;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+.page main {
+  padding: 1rem;
+}
+.carte {
+  background-color: white;
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.page {
+  display: grid;
+  grid-template-areas:
+    "entete"
+    "contenu"
+    "pied";
+}
+.page header { grid-area: entete; }
+
+/* ERREUR 2 : le nom de zone était « content » alors que la zone s'appelle « contenu »
+   dans grid-template-areas. Le main n'était donc placé dans aucune zone. */
+.page main   { grid-area: contenu; }
+
+.page footer { grid-area: pied; }
+
+/* ERREUR 3 : les images des cartes n'avaient aucune limite de largeur.
+   Plus larges que l'écran, elles débordaient et provoquaient un défilement horizontal
+   sur téléphone. max-width: 100% les garde dans leur carte. */
+.offres img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.offres { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+/* ERREUR 4 : les media queries étaient dans le mauvais ordre. Le bloc 768px était écrit
+   APRÈS le bloc 1024px : au-delà de 1024px les deux s'appliquent et le dernier gagne,
+   donc on restait à 2 colonnes. En mobile first, on écrit les largeurs de la plus petite
+   à la plus grande : 768px d'abord, 1024px ensuite. */
+@media (min-width: 768px) {
+  .page {
+    grid-template-columns: 1fr 250px;
+    /* ERREUR 5 : la ligne "contenu" n'avait qu'une cellule alors que la grille a 2 colonnes.
+       Toutes les lignes de grid-template-areas doivent avoir le même nombre de cellules,
+       sinon toute la déclaration est ignorée. */
+    grid-template-areas:
+      "entete entete"
+      "contenu contenu"
+      "pied pied";
+  }
+  .offres { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .offres { grid-template-columns: repeat(3, 1fr); }
+}

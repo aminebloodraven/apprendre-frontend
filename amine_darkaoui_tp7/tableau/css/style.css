@@ -1,0 +1,128 @@
+/* Exercice 2 — Le tableau de bord du chatbot */
+
+/* 1. Règle universelle, police, marge du body supprimée */
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: #F4F7FB;
+  color: #1F3864;
+}
+
+/* 1. Chaque zone : fond, padding, coins arrondis */
+.entete,
+.menu,
+.contenu,
+.pied {
+  padding: 1rem;
+  border-radius: 10px;
+}
+.entete {
+  background-color: #1F3864;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.menu {
+  background-color: #DCEBFA;
+}
+.contenu {
+  background-color: white;
+}
+.pied {
+  background-color: #1F3864;
+  color: white;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* 2. Mobile d'abord : une colonne, zones nommées */
+.tableau {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "entete"
+    "menu"
+    "contenu"
+    "pied";
+  gap: 1rem;
+  padding: 1rem;
+}
+.entete  { grid-area: entete; }
+.menu    { grid-area: menu; }
+.contenu { grid-area: contenu; }
+.pied    { grid-area: pied; }
+
+/* 2. Liens du menu alignés avec Flexbox, ils passent à la ligne */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.menu a {
+  color: #1F3864;
+  text-decoration: none;
+  font-weight: bold;
+}
+.menu a:hover {
+  color: #2E75B6;
+}
+
+/* 3. Dans .contenu : les blocs l'un sous l'autre */
+.contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+/* 3. Les 4 cartes forment une grille de 2 colonnes */
+.indicateurs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.carte,
+.graphique,
+.recents {
+  background-color: #F4F7FB;
+  padding: 1rem;
+  border-radius: 10px;
+}
+.carte {
+  border-left: 4px solid #2E75B6;
+  font-weight: bold;
+}
+
+/* 6. Le graphique a une hauteur minimale de 250px */
+.graphique {
+  min-height: 250px;
+}
+
+/* 4. À partir de 768px : menu en colonne à gauche (220px), contenu à droite */
+@media (min-width: 768px) {
+  .tableau {
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas:
+      "entete entete"
+      "menu   contenu"
+      "pied   pied";
+  }
+  .menu {
+    flex-direction: column;
+    align-self: start;
+  }
+}
+
+/* 5. À partir de 1024px : 4 cartes sur une ligne, graphique 2/3 et récents 1/3 côte à côte */
+@media (min-width: 1024px) {
+  .indicateurs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-column: 1 / -1; /* les cartes prennent toute la largeur du contenu */
+  }
+  .contenu {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

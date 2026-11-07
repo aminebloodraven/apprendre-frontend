@@ -1,0 +1,232 @@
+/* Projet — Interface du chatbot : septième version (Grid et responsive) */
+
+* {
+  box-sizing: border-box;
+}
+
+/* TP7 — 2. body devient une grille avec des zones nommées
+   TP7 — 3. Mobile : une seule colonne (l'historique est masqué plus bas) */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #F4F7FB;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "historique"
+    "conversation"
+    "aside"
+    "footer";
+  gap: 1rem;
+}
+
+header     { grid-area: header; }
+.historique { grid-area: historique; }
+main       { grid-area: conversation; }
+aside      { grid-area: aside; }
+footer     { grid-area: footer; }
+
+/* TP7 — 6. Les images ne dépassent jamais de leur zone */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Header bleu foncé, texte blanc, collé en haut (sticky) */
+header {
+  background-color: #1F3864;
+  color: white;
+  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+/* Avatar rond avec bordure blanche */
+.avatar {
+  border-radius: 50%;
+  border: 3px solid white;
+}
+
+/* Les zones de contenu : cartes blanches */
+.historique,
+main,
+aside {
+  background-color: white;
+  padding: 1rem;
+  margin: 0 1rem;
+  border-radius: 12px;
+}
+
+/* TP7 — 3. Mobile : l'historique est masqué */
+.historique {
+  display: none;
+}
+.historique h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  color: #1F3864;
+}
+.historique ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.historique li {
+  margin-bottom: 0.5rem;
+}
+.historique a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background-color: #F4F7FB;
+  color: #1F3864;
+  text-decoration: none;
+}
+.historique a:hover {
+  background-color: #DCEBFA;
+}
+
+h2 {
+  color: #1F3864;
+}
+
+/* « Zoro : » ajouté en gras avant chaque message du bot */
+.bot::before {
+  content: "Zoro : ";
+  font-weight: bold;
+}
+
+/* Chaque message devient une bulle */
+.message {
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  margin: 0 0 0.75rem 0;
+  max-width: 80%;
+}
+/* Bulles du bot : bleu clair */
+.bot {
+  background-color: #DCEBFA;
+}
+/* Bulles de l'utilisateur : bleu, texte blanc, poussées à droite */
+.user {
+  background-color: #2E75B6;
+  color: white;
+  margin-left: auto;
+}
+
+/* Champ de saisie et bouton */
+.saisie {
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.saisie label {
+  width: 100%;
+}
+.saisie input,
+.saisie button {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #BDD7EE;
+  font-family: inherit;
+}
+.saisie input {
+  flex: 1;
+  min-width: 0;
+}
+.saisie input:focus {
+  background-color: #DCEBFA;
+}
+.saisie button {
+  background-color: #2E75B6;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.saisie button:hover {
+  background-color: #1F3864;
+}
+
+/* Aside : image de présentation */
+.aside-image {
+  display: block;
+  width: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+aside > p {
+  text-align: center;
+}
+
+/* Tableau des questions fréquentes : une ligne sur deux colorée */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #BDD7EE;
+}
+th {
+  background-color: #1F3864;
+  color: white;
+}
+tbody tr:nth-child(even) {
+  background-color: #DCEBFA;
+}
+
+footer {
+  background-color: #1F3864;
+  color: white;
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* TP7 — 4. À partir de 768px : conversation (2fr) et aside (1fr) côte à côte */
+@media (min-width: 768px) {
+  body {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "header       header"
+      "conversation aside"
+      "footer       footer";
+  }
+  main {
+    margin-right: 0;
+  }
+  aside {
+    margin-left: 0;
+    align-self: start;
+  }
+}
+
+/* TP7 — 5. À partir de 1024px : historique à gauche (200px), conversation au centre, aside à droite (280px) */
+@media (min-width: 1024px) {
+  body {
+    grid-template-columns: 200px minmax(0, 1fr) 280px;
+    grid-template-areas:
+      "header     header       header"
+      "historique conversation aside"
+      "footer     footer       footer";
+  }
+  .historique {
+    display: block;
+    margin-right: 0;
+    align-self: start;
+  }
+  main {
+    margin-left: 0;
+  }
+}

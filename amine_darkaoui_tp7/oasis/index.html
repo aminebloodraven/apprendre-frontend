@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <!-- ERREUR 1 : la balise viewport manquait. Sans elle, le téléphone affiche la page
+       comme sur un écran de ~980px puis la réduit : tout est minuscule et les media queries
+       ne se déclenchent pas à la bonne largeur. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agence Oasis</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Agence Oasis</h1>
+      <p>Vos voyages, nos meilleures offres</p>
+    </header>
+
+    <main>
+      <h2>Nos offres</h2>
+      <section class="offres">
+        <article class="carte">
+          <img src="images/voyage1.jpg" alt="Plage de Dakhla">
+          <h3>Dakhla</h3>
+          <p>5 jours au bord de la lagune.</p>
+        </article>
+        <article class="carte">
+          <img src="images/voyage2.jpg" alt="Médina de Fès">
+          <h3>Fès</h3>
+          <p>Week-end dans la médina.</p>
+        </article>
+        <article class="carte">
+          <img src="images/voyage3.jpg" alt="Dunes de Merzouga">
+          <h3>Merzouga</h3>
+          <p>Nuit sous les étoiles dans le désert.</p>
+        </article>
+        <article class="carte">
+          <img src="images/voyage4.jpg" alt="Montagnes de Chefchaouen">
+          <h3>Chefchaouen</h3>
+          <p>Randonnée dans le Rif.</p>
+        </article>
+        <article class="carte">
+          <img src="images/voyage5.jpg" alt="Jardin à Marrakech">
+          <h3>Marrakech</h3>
+          <p>Riad et jardins pendant 4 jours.</p>
+        </article>
+        <article class="carte">
+          <img src="images/voyage6.jpg" alt="Port d'Essaouira">
+          <h3>Essaouira</h3>
+          <p>Escapade sur la côte atlantique.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Agence Oasis</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoro — Assistant virtuel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <img src="images/avatar.png" alt="Avatar de Zoro" class="avatar" width="60" height="60">
+    <h1>Zoro — Assistant virtuel</h1>
+  </header>
+
+  <!-- TP7 — 1. Nav « historique » juste après le header -->
+  <nav class="historique">
+    <h2>Historique</h2>
+    <ul>
+      <li><a href="#">Horaires d'ouverture</a></li>
+      <li><a href="#">Suivi de livraison</a></li>
+      <li><a href="#">Moyens de paiement</a></li>
+      <li><a href="#">Retour d'un article</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="conversation">
+      <h2>Conversation</h2>
+      <p class="message bot">Bonjour ! Je suis Zoro. Comment puis-je vous aider ?</p>
+      <p class="message user">Quels sont vos horaires d'ouverture ?</p>
+      <p class="message bot">Nous sommes ouverts du lundi au vendredi, de 9h à 18h.</p>
+      <p class="message user">Merci beaucoup !</p>
+      <p class="message bot">Avec plaisir, bonne journée !</p>
+    </section>
+
+    <form class="saisie">
+      <label for="question">Votre message</label>
+      <input type="text" id="question" name="question" placeholder="Écrivez votre message...">
+      <button type="submit">Envoyer</button>
+    </form>
+  </main>
+
+  <!-- TP7 — zone aside : présentation de Zoro + FAQ (déplacée depuis le main) -->
+  <aside>
+    <img src="images/avatar.png" alt="Zoro, l'assistant virtuel" class="aside-image">
+    <p>Zoro répond à vos questions 24h/24.</p>
+
+    <section class="faq">
+      <h2>Questions fréquentes</h2>
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Réponse</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Horaires ?</td><td>Lundi–vendredi, 9h–18h</td></tr>
+          <tr><td>Livraison ?</td><td>Sous 48h</td></tr>
+          <tr><td>Paiement ?</td><td>Carte ou espèces</td></tr>
+          <tr><td>Contact ?</td><td>contact@Zoro.ma</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </aside>
+
+  <footer>
+    <p>Zoro — Assistant disponible 24h/24</p>
+  </footer>
+</body>
+</html>
