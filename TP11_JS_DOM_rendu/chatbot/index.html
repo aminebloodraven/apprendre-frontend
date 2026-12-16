@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zoro, un assistant intelligent pour aider les étudiants à apprendre, réviser et comprendre">
+    <title>Zoro - Assistant intelligent</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body class="chat">
+
+    <header class="chat__header">
+        <div class="chat__identite">
+            <img src="avatar.png" alt="Avatar de Zoro" width="80" class="chat__avatar">
+            <div>
+                <h1>Zoro</h1>
+                <p class="chat__statut">Assistant intelligent • En ligne</p>
+            </div>
+        </div>
+        <div class="chat__actions">
+            <button type="button" class="theme">Mode sombre</button>
+            <button type="button" class="effacer">Effacer la conversation</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <main>
+            <section class="card">
+                <p>
+                    Bonjour, je suis <strong>Zoro</strong>, un assistant intelligent qui aide
+                    les étudiants à apprendre, réviser et comprendre leurs cours.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Ce que je peux faire</h2>
+                <ul class="capacites">
+                    <li>Expliquer les cours</li>
+                    <li>Aider à faire les exercices</li>
+                    <li>Créer des résumés</li>
+                    <li>Préparer des quiz</li>
+                </ul>
+            </section>
+
+            <section class="card chat__section">
+                <h2>Conversation</h2>
+                <!-- Zone .messages vide au départ comme demandé dans le TP -->
+                <div class="messages"></div>
+
+                <form class="chat__form" method="post">
+                    <label for="message" class="sr-only">Votre message :</label>
+                    <input 
+                        type="text" 
+                        id="message" 
+                        name="message" 
+                        class="chat__input"
+                        maxlength="300" 
+                        placeholder="Écrivez votre message à Zoro..." 
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit">Envoyer</button>
+                </form>
+            </section>
+        </main>
+
+        <aside>
+            <section class="card">
+                <h2>FAQ</h2>
+                <table border="1">
+                    <caption>Questions fréquentes</caption>
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>Réponse</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Qu'est-ce que Zoro ?</td>
+                            <td>Un assistant intelligent pour aider les étudiants</td>
+                        </tr>
+                        <tr>
+                            <td>Que peut faire Zoro ?</td>
+                            <td>Il peut expliquer les cours</td>
+                        </tr>
+                        <tr>
+                            <td>Peut-il préparer des quiz ?</td>
+                            <td>Oui, il peut préparer des quiz pour réviser.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="card">
+                <form class="avis-form" method="post">
+                    <fieldset>
+                        <legend>Votre avis</legend>
+
+                        <p>Note :</p>
+                        <div class="notes">
+                            <input type="radio" id="note1" name="note" value="1" required>
+                            <label for="note1">1</label>
+
+                            <input type="radio" id="note2" name="note" value="2">
+                            <label for="note2">2</label>
+
+                            <input type="radio" id="note3" name="note" value="3">
+                            <label for="note3">3</label>
+
+                            <input type="radio" id="note4" name="note" value="4">
+                            <label for="note4">4</label>
+
+                            <input type="radio" id="note5" name="note" value="5">
+                            <label for="note5">5</label>
+                        </div>
+
+                        <label for="commentaire">Commentaire :</label>
+                        <textarea 
+                            id="commentaire" 
+                            name="commentaire" 
+                            rows="3" 
+                            maxlength="200" 
+                            placeholder="Un commentaire ?"
+                        ></textarea>
+
+                        <button type="submit">Envoyer mon avis</button>
+                        <p class="avis-confirmation"></p>
+                    </fieldset>
+                </form>
+            </section>
+        </aside>
+    </div>
+
+    <footer>
+        <p>Zoro — Assistant disponible 24h/24</p>
+    </footer>
+
+</body>
+</html>
