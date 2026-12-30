@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>TP POO - Ma playlist</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .formulaire {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 8px;
+      flex: 1;
+    }
+    button {
+      padding: 8px 18px;
+      background-color: #1f6feb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ma playlist</h1>
+
+  <div class="formulaire">
+    <input type="text" id="titre" placeholder="Titre">
+    <input type="text" id="artiste" placeholder="Artiste">
+    <button id="btnAjouter">Ajouter</button>
+  </div>
+
+  <p id="compteur"></p>
+  <ul id="liste"></ul>
+
+  <script src="script.js"></script>
+</body>
+</html>
